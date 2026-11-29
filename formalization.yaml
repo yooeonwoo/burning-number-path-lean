@@ -26,10 +26,10 @@ sources:
       - "Anthony Bonato"
       - "Jeannette Janssen"
       - "Elham Roshanbin"
-    id: "arxiv:1507.06524"
+    id: "doi:10.1080/15427951.2015.1103339"
     type: "paper"
-    location: "https://arxiv.org/abs/1507.06524"
-    relationship: "independently-proves"
+    location: "https://doi.org/10.1080/15427951.2015.1103339"
+    relationship: "formalizes"
     note: >-
       Internet Mathematics 12 (2016), 85-100. Proves b(P_n) = ceil(sqrt(n)) for all n >= 1,
       establishing sharpness of the burning number conjecture. This Lean 4 formalization proves
