@@ -1,110 +1,91 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Burning Number of Path Graphs (Bonato-Janssen-Roshanbin 2016) in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization proving that the burning number of the
-    path graph P_n on n >= 1 vertices equals ceil(sqrt(n)). Matches
-    BurningNumberConjecture.burning_number_conjecture.variants.path from
-    google-deepmind/formal-conjectures verbatim.
+  name: Burning Number of Path Graphs (Bonato-Janssen-Roshanbin 2016) in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization proving that the burning number of
+    the path graph P_n on n >= 1 vertices equals ceil(sqrt(n)). Matches BurningNumberConjecture.burning_number_conjecture.variants.path
+    from google-deepmind/formal-conjectures verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C57", "05C38"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C57
+  - 05C38
 sources:
-  - title: "How to burn a graph"
-    authors:
-      - "Anthony Bonato"
-      - "Jeannette Janssen"
-      - "Elham Roshanbin"
-    id: "doi:10.1080/15427951.2015.1103339"
-    type: "paper"
-    location: "https://doi.org/10.1080/15427951.2015.1103339"
-    relationship: "formalizes"
-    note: >-
-      Internet Mathematics 12 (2016), 85-100. Proves b(P_n) = ceil(sqrt(n)) for all n >= 1,
-      establishing sharpness of the burning number conjecture. This Lean 4 formalization proves
-      the exact path distance dist u v = |u - v|, constructs an explicit ceil(sqrt(n))-round
-      burning sequence covering [0, n - 1] via intervals of odd sizes 2k - 1, ..., 1, and proves
-      n <= k^2 for any k-round burning sequence by summing the ball sizes 2(k - 1 - i) + 1.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: How to burn a graph
+  authors:
+  - Anthony Bonato
+  - Jeannette Janssen
+  - Elham Roshanbin
+  id: doi:10.1080/15427951.2015.1103339
+  type: paper
+  location: https://doi.org/10.1080/15427951.2015.1103339
+  relationship: formalizes
+  note: Internet Mathematics 12 (2016), 85-100. Proves b(P_n) = ceil(sqrt(n)) for all n >= 1, establishing
+    sharpness of the burning number conjecture. This Lean 4 formalization proves the exact path distance
+    dist u v = |u - v|, constructs an explicit ceil(sqrt(n))-round burning sequence covering [0, n - 1]
+    via intervals of odd sizes 2k - 1, ..., 1, and proves n <= k^2 for any k-round burning sequence by
+    summing the ball sizes 2(k - 1 - i) + 1.
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Paper/BurningNumberConjecture.lean"
-    relationship: "builds-on"
-    note: >-
-      The theorem declaration BurningNumberConjecture.burning_number_conjecture.variants.path
-      and definitions IsBurningSequence / burningNumber match google-deepmind/formal-conjectures
-      commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Paper/BurningNumberConjecture.lean
+  relationship: builds-on
+  note: The theorem declaration BurningNumberConjecture.burning_number_conjecture.variants.path and definitions
+    IsBurningSequence / burningNumber match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+    verbatim.
 status:
-  scope: >-
-    Proves BurningNumberConjecture.burning_number_conjecture.variants.path unconditionally
-    without sorry, native_decide, or custom axioms.
+  scope: Proves BurningNumberConjecture.burning_number_conjecture.variants.path unconditionally without
+    sorry, native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
-        the 186-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2
-        packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement and the
-        odd-ball partition outline, enforced strict originality and standard-axiom
-        constraints, and ran independent kernel and comparator verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      186-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent
+      verification by Eonwoo Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement and the odd-ball
+      partition outline, enforced strict originality and standard-axiom constraints, and ran independent
+      kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    The theorem declaration BurningNumberConjecture.burning_number_conjecture.variants.path
-    and supporting definitions match google-deepmind/formal-conjectures commit
-    f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses were
-    added, strengthened, or weakened.
-
+  divergences: The theorem declaration BurningNumberConjecture.burning_number_conjecture.variants.path
+    and supporting definitions match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+    verbatim in namespace and type. No hypotheses were added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "BurningNumberConjecture"
+  namespace: BurningNumberConjecture
   statements:
-    - source: "Bonato-Janssen-Roshanbin (2016) / FormalConjectures Paper/BurningNumberConjecture.lean"
-      lean: "BurningNumberConjecture.burning_number_conjecture.variants.path"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of
-        BurningNumberConjecture.burning_number_conjecture.variants.path; proved using only
-        [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Bonato-Janssen-Roshanbin (2016) / FormalConjectures Paper/BurningNumberConjecture.lean
+    lean: BurningNumberConjecture.burning_number_conjecture.variants.path
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of BurningNumberConjecture.burning_number_conjecture.variants.path;
+      proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).

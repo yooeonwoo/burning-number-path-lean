@@ -12,3 +12,7 @@ Standalone Lean 4 (`v4.35.0-rc2`) formalization of Bonato–Janssen–Roshanbin 
 
 - Anthony Bonato, Jeannette Janssen, and Elham Roshanbin (2016), *How to burn a graph*, Internet Mathematics 12, 85–100, `arXiv:1507.06524`.
 - Statement source: `google-deepmind/formal-conjectures`, `FormalConjectures/Paper/BurningNumberConjecture.lean`.
+
+## Development & Verification
+- **Production:** Under human maintainer direction (`Eonwoo Yoo`), the AI coding agent (`AI-assisted Lean 4 formalization (gemini-4-neon)`) drafted the original Lean 4 proof modules and packaging from the cited mathematical sources and pinned upstream statements.
+- **Self-assessment:** The maintainer (`Eonwoo Yoo`) audited statement and definition fidelity, Mathlib-only source originality, `0 sorry` outside `Challenge.lean`, standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and independent verification via `lake build`, `leanchecker`, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
